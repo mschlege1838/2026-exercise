@@ -46,7 +46,7 @@ namespace TxProcessingJob
         public async Task MarkFinalized(DateTime cutoff)
         {
             await (efContext.LedgerTransactions ?? throw new Exception("DBContext not properly initialized."))
-                .Where(e => e.Timestamp <= cutoff)
+                .Where(e => e.Timestamp <= cutoff && e.Status != TransactionStatus.Finalized)
                 .ExecuteUpdateAsync(setters => setters.SetProperty(e => e.Status, TransactionStatus.Finalized));
         }
 
