@@ -1,0 +1,114 @@
+[
+  {
+    "TransactionId": 800182487,
+    "CardNumber": "7473597223908614",
+    "LocationCode": "STO-03",
+    "ProductName": "Power Strip",
+    "Amount": 38.61,
+    "Timestamp": "2026-03-20T02:05:17.3199585-05:00"
+  },
+  {
+    "TransactionId": 1518277275,
+    "CardNumber": "9829418669965942",
+    "LocationCode": "STO-02",
+    "ProductName": "USB-C Cable",
+    "Amount": 11.56,
+    "Timestamp": "2026-03-19T20:47:16.3199588-05:00"
+  },
+  {
+    "TransactionId": 1041935109,
+    "CardNumber": "5334639182993822",
+    "LocationCode": "STO-01",
+    "ProductName": "USB-C Cable",
+    "Amount": 25.67,
+    "Timestamp": "2026-03-19T23:56:23.319959-05:00"
+  },
+  {
+    "TransactionId": 715142194,
+    "CardNumber": "6513450672178261",
+    "LocationCode": "STO-01",
+    "ProductName": "USB-A To C Cable",
+    "Amount": 45.83,
+    "Timestamp": "2026-03-19T21:17:35.3199593-05:00"
+  },
+  {
+    "TransactionId": 794031532,
+    "CardNumber": "7853788226867408",
+    "LocationCode": "STO-04",
+    "ProductName": "Wireless Keyboard",
+    "Amount": 24.77,
+    "Timestamp": "2026-03-20T00:01:45.3199595-05:00"
+  },
+  {
+    "TransactionId": 577798349,
+    "CardNumber": "5782892285022950",
+    "LocationCode": "STO-05",
+    "ProductName": "Wireless Keyboard",
+    "Amount": 13.47,
+    "Timestamp": "2026-03-20T04:47:44.3199598-05:00"
+  },
+  {
+    "TransactionId": 234294540,
+    "CardNumber": "2964498385994539",
+    "LocationCode": "STO-05",
+    "ProductName": "Power Strip",
+    "Amount": 30.48,
+    "Timestamp": "2026-03-20T01:57:48.3199601-05:00"
+  },
+  {
+    "TransactionId": 707173437,
+    "CardNumber": "6070769253473181",
+    "LocationCode": "STO-01",
+    "ProductName": "Wireless Keyboard",
+    "Amount": 9.8,
+    "Timestamp": "2026-03-19T15:00:28.3199604-05:00"
+  },
+  {
+    "TransactionId": 41253615,
+    "CardNumber": "1235161904146871",
+    "LocationCode": "STO-04",
+    "ProductName": "Wireless Mouse",
+    "Amount": 49.05,
+    "Timestamp": "2026-03-20T08:10:13.3199611-05:00"
+  },
+  {
+    "TransactionId": 661610714,
+    "CardNumber": "4773975125017870",
+    "LocationCode": "STO-04",
+    "ProductName": "Power Strip",
+    "Amount": 18.09,
+    "Timestamp": "2026-03-20T00:55:28.3199613-05:00"
+  },
+  {
+    "TransactionId": 1896810378,
+    "CardNumber": "0619021977067388",
+    "LocationCode": "STO-03",
+    "ProductName": "USB-A To C Cable",
+    "Amount": 48.22,
+    "Timestamp": "2026-03-20T05:25:43.3199616-05:00"
+  },
+  {
+    "TransactionId": 551396348,
+    "CardNumber": "4090058195779140",
+    "LocationCode": "STO-04",
+    "ProductName": "USB-C Cable",
+    "Amount": 23.86,
+    "Timestamp": "2026-03-20T03:10:30.3199618-05:00"
+  },
+  {
+    "TransactionId": 1212636688,
+    "CardNumber": "7485497765399293",
+    "LocationCode": "STO-05",
+    "ProductName": "Power Strip",
+    "Amount": 4.03,
+    "Timestamp": "2026-03-19T23:23:28.3199621-05:00"
+  },
+  {
+    "TransactionId": 579623434,
+    "CardNumber": "1371879203953627",
+    "LocationCode": "STO-04",
+    "ProductName": "Wireless Keyboard",
+    "Amount": 16.72,
+    "Timestamp": "2026-03-20T05:12:59.3199623-05:00"
+  }
+]

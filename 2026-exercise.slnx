@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="mock-gen/mock-gen.csproj" />
+  <Project Path="mock-server/mock-server.csproj" />
+  <Project Path="tx-model/tx-model.csproj" />
+  <Project Path="tx-snapshot-job/tx-snapshot-job.csproj" />
+</Solution>
