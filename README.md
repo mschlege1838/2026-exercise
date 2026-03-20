@@ -75,6 +75,7 @@ dotnet run ../mock-gen/mock-1.json
 
 ### Remarks
 The ideal flow to hit all code branches in the job is as follows:
+
     1. Start mock server in separate command window:
         ```
         cd mock-server
