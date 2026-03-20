@@ -5,6 +5,11 @@ using TxModel;
 
 namespace TxProcessingJob
 {
+    /// <summary>
+    /// Core business logic for transaction processing.
+    /// </summary>
+    /// <param name="snapshotService">Snapshot service from which POS snapshots are to be retrieved.</param>
+    /// <param name="transactionLedgerService">Ledger service for writing transaction data.</param>
     public class TransactionProcessingJob(ISnapshotService snapshotService, ITransactionLedgerService transactionLedgerService)
     {
         readonly ISnapshotService snapshotService = snapshotService;

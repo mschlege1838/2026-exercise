@@ -1,6 +1,9 @@
 
 namespace TxModel
 {
+    /// <summary>
+    /// Model for Point-of-Sale (POS) transactions.
+    /// </summary>
     public class POSTransaction
     {
         public required int TransactionId { get; set; }

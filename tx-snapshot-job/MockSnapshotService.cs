@@ -3,6 +3,11 @@ using TxModel;
 
 namespace TxProcessingJob
 {
+
+    /// <summary>
+    /// Mock implementation of <c>ISnapshotService</c>.
+    /// </summary>
+    /// <param name="filePath">JSON file path.</param>
     internal class MockSnapshotService(string filePath) : ISnapshotService
     {
         readonly string filePath = filePath;
@@ -13,10 +18,24 @@ namespace TxProcessingJob
         }
     }
 
-    internal class MockSnapshotServiceContext(string filePath) : ISnapshotServiceContext
+    /// <summary>
+    /// Dummy context implementation. JSON read directly from filesystem; <c>Dispose</c> is a no-op.
+    /// </summary>
+    internal class MockSnapshotServiceContext : ISnapshotServiceContext
     {
 
-        readonly string filePath = filePath;
+        readonly string filePath;
+
+        /// <summary>
+        /// Constructor.
+        /// </summary>
+        /// <param name="filePath">JSON file path.</param>
+        internal MockSnapshotServiceContext(string filePath)
+        {
+            this.filePath = filePath;
+        }
+
+        
 
         public void Dispose()
         {

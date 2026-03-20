@@ -5,7 +5,11 @@ using Microsoft.EntityFrameworkCore.Design;
 
 namespace TxProcessingJob.EntityFramework
 {
-    
+ 
+    /// <summary>
+    /// Entity Framework context for transaction processing.
+    /// </summary>
+    /// <param name="connectionString">ADO.NET connection string.</param>
     public class TransactionLedgerContext(string connectionString) : DbContext
     {
         readonly string connectionString = connectionString;
@@ -39,6 +43,9 @@ namespace TxProcessingJob.EntityFramework
         }
     }
 
+    /// <summary>
+    /// Design-time factory.
+    /// </summary>
     public class TransactionLedgerContextFactory : IDesignTimeDbContextFactory<TransactionLedgerContext>
     {
         public TransactionLedgerContext CreateDbContext(string[] args)

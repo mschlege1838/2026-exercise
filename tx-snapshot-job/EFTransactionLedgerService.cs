@@ -3,6 +3,10 @@ using TxProcessingJob.EntityFramework;
 
 namespace TxProcessingJob
 {
+    /// <summary>
+    /// Entity Framework implementation of <c>ITransactionLedgerService</c>.
+    /// </summary>
+    /// <param name="connectionString">ADO.NET connection string.</param>
     public class EFTransactionLedgerService(string connectionString) : ITransactionLedgerService
     {
 
@@ -14,9 +18,21 @@ namespace TxProcessingJob
         }
     }
 
-    public class EFTransactionLedgerServiceContext(TransactionLedgerContext efContext) : ITransactionLedgerServiceContext
+    /// <summary>
+    /// Entity Framework implementation of <c>ITransactionLedgerServiceContext</c>
+    /// </summary>
+    public class EFTransactionLedgerServiceContext : ITransactionLedgerServiceContext
     {
-        readonly TransactionLedgerContext efContext = efContext;
+        readonly TransactionLedgerContext efContext;
+
+        /// <summary>
+        /// Constructor.
+        /// </summary>
+        /// <param name="efContext">Entity Framework <c>DbContext</c></param>
+        internal EFTransactionLedgerServiceContext(TransactionLedgerContext efContext)
+        {
+            this.efContext = efContext;
+        }
 
         public void Add(LedgerTransaction transaction)
         {
