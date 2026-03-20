@@ -1,5 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
 using TxModel;
 
 namespace TxProcessingJob
