@@ -1,4 +1,5 @@
 ﻿using System.Net.Http.Json;
+using System.Text.Json;
 using TxModel;
 
 namespace TxProcessingJob
@@ -47,9 +48,18 @@ namespace TxProcessingJob
 
         }
 
-        public async Task<IEnumerable<POSTransaction>> GetCurrentSnapshot()
+        public async Task<IDictionary<int, POSTransaction>> GetCurrentSnapshot()
         {
-            return await httpClient.GetFromJsonAsync<List<POSTransaction>>(snapshotUrl) ?? throw new Exception("Unexpected null response from snapshot server");
+            var result = new Dictionary<int, POSTransaction>();
+            foreach (var posTx in await httpClient.GetFromJsonAsync<List<POSTransaction>>(snapshotUrl) ?? throw new Exception("Unexpected null response from snapshot server"))
+            {
+                if (result.ContainsKey(posTx.TransactionId))
+                {
+                    Console.WriteLine($"WARN: Duplicate transaction ID in snapshot feed. Subsequent value will be taken: {posTx.TransactionId}");
+                }
+                result[posTx.TransactionId] = posTx;
+            }
+            return result;
         }
     }
 }
