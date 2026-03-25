@@ -29,8 +29,8 @@ namespace TxProcessingJob
         /// <summary>
         /// Retrieve all non-finalized transactions in the ledger.
         /// </summary>
-        /// <returns>All non-finalized transactions in the ledger.</returns>
-        Task<IEnumerable<LedgerTransaction>> GetNonFinalized();
+        /// <returns>All non-finalized transactions in the ledger, mapped by <c>TransactionId</c>.</returns>
+        Task<IDictionary<int, LedgerTransaction>> GetNonFinalized();
 
         /// <summary>
         /// Retrieve finalized transactions by TransactionId.

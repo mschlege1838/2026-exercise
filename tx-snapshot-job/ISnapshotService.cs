@@ -10,7 +10,7 @@ namespace TxProcessingJob
     public interface ISnapshotService
     {
         /// <summary>
-        /// Create new context for retrieving snapshot.
+        /// Create new context for retrieving current snapshot.
         /// </summary>
         /// <returns>New context.</returns>
         ISnapshotServiceContext GetContext();
@@ -26,8 +26,8 @@ namespace TxProcessingJob
         /// <summary>
         /// Retrieve current snapshot.
         /// </summary>
-        /// <returns>Current snapshot of POS transactions.</returns>
-        Task<IEnumerable<POSTransaction>> GetCurrentSnapshot();
+        /// <returns>Current snapshot of POS transactions, mapped by <c>TransactionId</c>.</returns>
+        Task<IDictionary<int, POSTransaction>> GetCurrentSnapshot();
     }
 
 }
