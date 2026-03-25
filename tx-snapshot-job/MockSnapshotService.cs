@@ -42,10 +42,16 @@ namespace TxProcessingJob
             
         }
 
-        public async Task<IEnumerable<POSTransaction>> GetCurrentSnapshot()
+        public async Task<IDictionary<int, POSTransaction>> GetCurrentSnapshot()
         {
             await using var stream = File.OpenRead(filePath);
-            return await JsonSerializer.DeserializeAsync<List<POSTransaction>>(stream) ?? throw new Exception($"Expected POSTransaction data in file: {filePath}");
+            var snapshot = await JsonSerializer.DeserializeAsync<List<POSTransaction>>(stream) ?? throw new Exception($"Expected POSTransaction data in file: {filePath}");
+            var result = new Dictionary<int, POSTransaction>();
+            foreach (var transaction in snapshot)
+            {
+                result[transaction.TransactionId] = transaction;
+            }
+            return result;
         }
     }
 }
