@@ -48,15 +48,16 @@ namespace TxProcessingJob
         {
             var includeSet = new HashSet<int>(transactionIds);
             return await (efContext.LedgerTransactions ?? throw new Exception("DBContext not properly initialized."))
-                .Where(e => includeSet.Contains(e.TransactionId))
+                .Where(e => includeSet.Contains(e.TransactionId) && e.Status == TransactionStatus.Finalized)
                 .Select(e => e).ToListAsync();
         }
 
-        public async Task<IEnumerable<LedgerTransaction>> GetNonFinalized()
+        public async Task<IDictionary<int, LedgerTransaction>> GetNonFinalized()
         {
+            var result = new Dictionary<int, LedgerTransaction>();
             return await (efContext.LedgerTransactions ?? throw new Exception("DBContext not properly initialized."))
                 .Where(e => e.Status != TransactionStatus.Finalized)
-                .Select(e => e).ToListAsync();
+                .Select(e => e).ToDictionaryAsync(e => e.TransactionId);
         }
 
         public async Task MarkFinalized(DateTime cutoff)
