@@ -17,4 +17,4 @@ else
 }
 
 var job = new TransactionProcessingJob(snapshotService, transactionLedgerService);
-await job.DoUpdate();
+await job.DoUpdate(DateTime.Now.AddDays(-1));

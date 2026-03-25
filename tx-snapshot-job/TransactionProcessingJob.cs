@@ -15,23 +15,13 @@ namespace TxProcessingJob
         readonly ISnapshotService snapshotService = snapshotService;
         readonly ITransactionLedgerService transactionLedgerService = transactionLedgerService;
 
-        public async Task DoUpdate()
+        public async Task DoUpdate(DateTime finalizedCutoff)
         {
-            var finalizedCutoff = DateTime.Now.AddDays(-1);
-
             // Get current snapshot.
-            var currentSnapshot = new Dictionary<int, POSTransaction>();
+            IDictionary<int, POSTransaction> currentSnapshot;
             using (var snapshotContext = snapshotService.GetContext())
             {
-                foreach (var posTx in await snapshotContext.GetCurrentSnapshot())
-                {
-
-                    if (currentSnapshot.ContainsKey(posTx.TransactionId))
-                    {
-                        Console.WriteLine($"WARN: Duplicate transaction ID in snapshot feed. It will be ignored: {posTx.TransactionId}");
-                    }
-                    currentSnapshot[posTx.TransactionId] = posTx;
-                }
+                currentSnapshot = await snapshotContext.GetCurrentSnapshot();
             }
 
 
@@ -43,17 +33,19 @@ namespace TxProcessingJob
 
 
             // Get non-finalized.
-            var nonFinalized = new Dictionary<int, LedgerTransaction>();
-            foreach (var ledgerTx in await ledgerContext.GetNonFinalized())
-            {
-                nonFinalized[ledgerTx.TransactionId] = ledgerTx;
-            }
+            var nonFinalized = await ledgerContext.GetNonFinalized();
 
             // Process updates, collect new.
             var revoked = new Dictionary<int, LedgerTransaction>(nonFinalized);
             var newPosTransactions = new Dictionary<int, POSTransaction>();
             foreach (var posTx in currentSnapshot.Values)
             {
+                if (posTx.CardNumber.Length < 4)
+                {
+                    Console.WriteLine($"WARN Transaction has a card number of length < 4. It will be ignored: {posTx.TransactionId}");
+                    continue;
+                }
+
                 if (nonFinalized.TryGetValue(posTx.TransactionId, out LedgerTransaction? current))
                 {
                     if (current.Status == TransactionStatus.Revoked)
@@ -63,13 +55,8 @@ namespace TxProcessingJob
                     else
                     {
                         revoked.Remove(posTx.TransactionId);
-                        // TODO Update fields
-                        var newHash = SHA256.HashData(Encoding.UTF8.GetBytes(posTx.CardNumber));
-                        if (!newHash.Equals(current.CardHash))
-                        {
-                            current.CardHash = newHash;
-                            current.CardLast4 = posTx.CardNumber.Substring(posTx.CardNumber.Length - 4);
-                        }
+                        current.CardHash = SHA256.HashData(Encoding.UTF8.GetBytes(posTx.CardNumber));
+                        current.CardLast4 = posTx.CardNumber[^4..];
                         current.LocationCode = posTx.LocationCode;
                         current.ProductName = posTx.ProductName;
                         current.Amount = posTx.Amount;
@@ -84,8 +71,7 @@ namespace TxProcessingJob
             }
 
             // Verify new are not finalized.
-            var conflictFinalizedTransactions = ledgerContext.GetFinalized((from tx in newPosTransactions.Values select tx.TransactionId));
-            foreach (var finalizedTx in await conflictFinalizedTransactions)
+            foreach (var finalizedTx in await ledgerContext.GetFinalized((from tx in newPosTransactions.Values select tx.TransactionId)))
             {
                 Console.WriteLine($"WARN: Previously finalized transaction has appeared in feed. It will not be updated: {finalizedTx.TransactionId}");
                 newPosTransactions.Remove(finalizedTx.TransactionId);
